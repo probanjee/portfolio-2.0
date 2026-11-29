@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Send, Terminal, ShieldAlert, ShieldCheck, Cpu, RefreshCw, Mail, Github, Linkedin, MapPin } from 'lucide-react';
+import { Send, Terminal, ShieldAlert, ShieldCheck, Cpu, RefreshCw, Mail, Github, Gitlab, Linkedin, MapPin } from 'lucide-react';
 import Card from '../ui/Card';
 import Button from '../ui/Button';
 import { submitContactForm } from '../../services/contactClient';
@@ -192,9 +192,13 @@ export const Contact = () => {
                   <Mail className="w-4 h-4 text-[#5B6573] dark:text-[#A7B0BC]" />
                   <span>prosunbanerjee8@gmail.com</span>
                 </a>
-                <a href="https://github.com/probanjee" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-3 text-[#17202B] dark:text-[#F4F6F8] hover:text-[#087F79] dark:hover:text-[#55D6C8] transition-colors py-1.5 rounded-xl">
+                <a href="https://github.com/probanjee" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-3 text-[#17202B] dark:text-[#F4F6F8] hover:text-[#087F79] dark:hover:text-[#55D6C8] transition-colors py-1.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087F79] dark:focus-visible:ring-[#55D6C8]">
                   <Github className="w-4 h-4 text-[#5B6573] dark:text-[#A7B0BC]" />
                   <span>github.com/probanjee</span>
+                </a>
+                <a href="https://gitlab.com/probanjee" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-3 text-[#17202B] dark:text-[#F4F6F8] hover:text-[#087F79] dark:hover:text-[#55D6C8] transition-colors py-1.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087F79] dark:focus-visible:ring-[#55D6C8]">
+                  <Gitlab className="w-4 h-4 text-[#5B6573] dark:text-[#A7B0BC]" />
+                  <span>gitlab.com/probanjee</span>
                 </a>
                 <a href="https://linkedin.com/in/prosun-banerjee-545942293" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-3 text-[#17202B] dark:text-[#F4F6F8] hover:text-[#087F79] dark:hover:text-[#55D6C8] transition-colors py-1.5 rounded-xl">
                   <Linkedin className="w-4 h-4 text-[#5B6573] dark:text-[#A7B0BC]" />

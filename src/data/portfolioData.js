@@ -13,6 +13,7 @@ export const portfolioData = {
     phone: "+91-8653184011",
     location: "West Bengal, India",
     github: "https://github.com/probanjee",
+    gitlab: "https://gitlab.com/probanjee",
     linkedin: "https://linkedin.com/in/prosun-banerjee-545942293",
     leetcode: "https://leetcode.com/u/Prosun01/",
     instagram: "", // Add your Instagram profile URL here when ready

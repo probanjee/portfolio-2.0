@@ -12,6 +12,7 @@ import {
   Mail,
   MessageSquare,
   Github,
+  Gitlab,
   Linkedin
 } from 'lucide-react';
 import { portfolioData } from '../../data/portfolioData';
@@ -112,6 +113,8 @@ const ActionChipIcon = ({ type, className = "w-3 h-3 shrink-0" }) => {
       return <LeetCodeIcon className={className} />;
     case 'github':
       return <Github className={className} />;
+    case 'gitlab':
+      return <Gitlab className={className} />;
     case 'linkedin':
       return <Linkedin className={className} />;
     case 'external':
@@ -719,12 +722,13 @@ const generatePAIResponse = (query, unansweredCount, userName = '') => {
   }
 
   // 15. Contact / Socials / LeetCode
-  if (q.includes('contact') || q.includes('email') || q.includes('phone') || q.includes('leetcode') || q.includes('github') || q.includes('linkedin') || q.includes('reach')) {
+  if (q.includes('contact') || q.includes('email') || q.includes('phone') || q.includes('leetcode') || q.includes('github') || q.includes('gitlab') || q.includes('linkedin') || q.includes('reach')) {
     return {
-      text: `**Contact Prosun Banerjee Directly:**\n\n- **Email:** prosunbanerjee8@gmail.com\n- **Phone:** +91-8653184011\n- **Location:** West Bengal, India\n- **LeetCode:** [Prosun01 Profile](https://leetcode.com/u/Prosun01/)\n- **GitHub:** [probanjee](https://github.com/probanjee)\n- **LinkedIn:** [Prosun Banerjee](https://linkedin.com/in/prosun-banerjee-545942293)`,
+      text: `**Contact Prosun Banerjee Directly:**\n\n- **Email:** prosunbanerjee8@gmail.com\n- **Phone:** +91-8653184011\n- **Location:** West Bengal, India\n- **LeetCode:** [Prosun01 Profile](https://leetcode.com/u/Prosun01/)\n- **GitHub:** [probanjee](https://github.com/probanjee)\n- **GitLab:** [probanjee](https://gitlab.com/probanjee)\n- **LinkedIn:** [Prosun Banerjee](https://linkedin.com/in/prosun-banerjee-545942293)`,
       type: 'contact',
       actions: [
         { label: 'Send Direct Email', link: 'mailto:prosunbanerjee8@gmail.com', external: true, icon: 'mail' },
+        { label: 'GitLab Profile', link: 'https://gitlab.com/probanjee', external: true, icon: 'gitlab' },
         { label: 'LeetCode Profile', link: 'https://leetcode.com/u/Prosun01/', external: true, icon: 'leetcode' },
         { label: 'Go to Contact Section', link: '/#contact', icon: 'mail' }
       ]

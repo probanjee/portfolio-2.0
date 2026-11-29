@@ -1,10 +1,10 @@
 import React from 'react';
-import { Github, Instagram, Linkedin, Mail } from 'lucide-react';
+import { Github, Gitlab, Instagram, Linkedin, Mail } from 'lucide-react';
 import { portfolioData } from '../../data/portfolioData';
 import { LeetCodeIcon } from './Icons';
 
 export const SocialLinks = ({ className = '', iconClassName = 'w-4 h-4' }) => {
-  const { email, github, linkedin, leetcode, instagram } = portfolioData.personalInfo;
+  const { email, github, gitlab, linkedin, leetcode, instagram } = portfolioData.personalInfo;
 
   const links = [
     linkedin && {
@@ -20,6 +20,13 @@ export const SocialLinks = ({ className = '', iconClassName = 'w-4 h-4' }) => {
       href: github,
       external: true,
       Icon: Github,
+    },
+    gitlab && {
+      id: 'gitlab',
+      label: 'GitLab',
+      href: gitlab,
+      external: true,
+      Icon: Gitlab,
     },
     leetcode && {
       id: 'leetcode',
