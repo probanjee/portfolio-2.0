@@ -66,7 +66,7 @@ export const Hero = () => {
   };
 
   return (
-    <section id="dashboard" className="min-h-[72vh] flex items-center relative pt-6 pb-12 sm:pt-10 sm:pb-16 lg:py-14">
+    <section id="dashboard" className="min-h-[60vh] flex items-center relative pt-6 pb-4 sm:pt-10 sm:pb-6 lg:pt-12 lg:pb-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center w-full">
         
         {/* Left Side: Typography & CTA Actions (Spans 7 Cols) */}

@@ -331,6 +331,40 @@
   animation: waterBubbleRise1 2.2s ease-in infinite 1.4s;
 }
 
+@keyframes vinylSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes eqBarBounce {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.vinyl-spin-running {
+  animation: vinylSpin 3.4s linear infinite;
+  animation-play-state: running;
+}
+
+.vinyl-spin-paused {
+  animation: vinylSpin 3.4s linear infinite;
+  animation-play-state: paused;
+}
+
+.eq-bar-active {
+  transform-origin: bottom;
+  animation: eqBarBounce 0.9s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
