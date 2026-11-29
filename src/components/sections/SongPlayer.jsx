@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   FastForward,
   ListMusic,
+  Music2,
   Pause,
   Play,
   Plus,
@@ -27,6 +28,7 @@ import {
 } from '../../services/musicPlayerService';
 
 const SEEK_STEP_SECONDS = 10;
+let hasShownFavSongsNotice = false;
 
 export const SongPlayer = () => {
   const initialPlaylist = useMemo(() => {
@@ -44,6 +46,7 @@ export const SongPlayer = () => {
   const [isMuted, setIsMuted] = useState(false);
   const [volume, setVolume] = useState(0.7);
   const [showQueue, setShowQueue] = useState(false);
+  const [showIntroNotice, setShowIntroNotice] = useState(false);
   const [isDraggingOver, setIsDraggingOver] = useState(false);
   const [audioError, setAudioError] = useState('');
 
@@ -51,6 +54,25 @@ export const SongPlayer = () => {
   const synthRef = useRef(null);
   const fileInputRef = useRef(null);
   const blobUrlsRef = useRef([]);
+
+  // Show the floating popup banner once on initial visit, stay for 4 seconds, then fade out
+  useEffect(() => {
+    if (hasShownFavSongsNotice) return;
+
+    let hideTimer;
+    const showTimer = setTimeout(() => {
+      hasShownFavSongsNotice = true;
+      setShowIntroNotice(true);
+      hideTimer = setTimeout(() => {
+        setShowIntroNotice(false);
+      }, 4000);
+    }, 350);
+
+    return () => {
+      clearTimeout(showTimer);
+      if (hideTimer) clearTimeout(hideTimer);
+    };
+  }, []);
 
   const currentTrack = playlist[currentIndex] || null;
   const effectiveDuration = Math.max(duration || currentTrack?.duration || 0, 1);
@@ -339,6 +361,37 @@ export const SongPlayer = () => {
           e.target.value = '';
         }}
       />
+
+      {/* One-time wipe & fade popup callout above the player */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-full mb-3 z-20 flex justify-center px-2">
+        <AnimatePresence>
+          {showIntroNotice && (
+            <motion.div
+              role="status"
+              aria-live="polite"
+              initial={{ opacity: 0, y: 8, clipPath: 'inset(-2px 100% -12px -2px)' }}
+              animate={{ opacity: 1, y: 0, clipPath: 'inset(-2px -2px -12px -2px)' }}
+              exit={{ opacity: 0, y: -4, filter: 'blur(4px)' }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              onClick={() => setShowIntroNotice(false)}
+              className="pointer-events-auto max-w-full cursor-pointer"
+            >
+              <div className="relative glass-panel px-4 py-2 sm:px-5 sm:py-2.5 rounded-2xl border border-[#087F79]/30 dark:border-[#55D6C8]/30 shadow-lg flex items-center gap-2.5">
+                <span className="w-6 h-6 rounded-full bg-[#087F79]/15 dark:bg-[#55D6C8]/15 flex items-center justify-center shrink-0">
+                  <Music2 className="w-3.5 h-3.5 text-[#087F79] dark:text-[#55D6C8]" />
+                </span>
+                <span className="font-mono text-xs sm:text-[13px] font-medium text-[#17202B] dark:text-[#F4F6F8] sm:whitespace-nowrap">
+                  While visiting my portfolio, check my fav songs also
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rotate-45 bg-[#FFFFFF]/95 dark:bg-[#151A22]/95 border-r border-b border-[#087F79]/30 dark:border-[#55D6C8]/30"
+                />
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
 
       <div
         onDragOver={(e) => {
@@ -634,8 +687,8 @@ export const SongPlayer = () => {
             >
               <div className="mt-4 pt-4 border-t border-[#17202B]/10 dark:border-white/10 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-xs text-[#5B6573] dark:text-[#A7B0BC]">
-                    While visiting my portfolio, check my fav songs also
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#5B6573] dark:text-[#A7B0BC]">
+                    Queue ({playlist.length} tracks)
                   </span>
 
                   <button
