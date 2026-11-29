@@ -507,7 +507,7 @@ const generatePAIResponse = (query, unansweredCount, userName = '') => {
   }
 
   // 14. Git & GitHub Jokes
-  if (q.includes('git') || q.includes('github') || q.includes('commit') || q.includes('push')) {
+  if (!q.includes('gitlab') && (q.includes('git') || q.includes('github') || q.includes('commit') || q.includes('push'))) {
     return {
       text: `git commit -m "Resolved build issues" -> git push origin main. Check out Prosun's verified repositories at github.com/probanjee.`,
       type: 'humor',
@@ -1145,7 +1145,7 @@ export const ProsenjitChatbot = () => {
           )}
         </AnimatePresence>
 
-        {/* Modal Window: 25% Ultra-Transparent Liquid Glass Modal */}
+        {/* Modal Window: 80% Transparent Liquid Glass Modal */}
         <AnimatePresence>
           {isOpen && (
             <motion.div
@@ -1169,14 +1169,14 @@ export const ProsenjitChatbot = () => {
                 height: isMobileScreen && visualViewportHeight ? `${visualViewportHeight}px` : undefined,
                 maxHeight: isMobileScreen && visualViewportHeight ? `${visualViewportHeight}px` : undefined
               }}
-              className="pointer-events-auto fixed inset-x-0 bottom-0 left-0 right-0 w-full z-[60] h-[84dvh] max-h-[84dvh] rounded-t-[28px] liquid-glass-strong shadow-[0_-16px_48px_rgba(23,32,43,0.18)] dark:shadow-[0_-16px_48px_rgba(0,0,0,0.8)] flex flex-col overflow-hidden text-[#17202B] dark:text-[#F4F6F8] selection:bg-[#087F79]/20 dark:selection:bg-[#55D6C8]/25
+              className="pointer-events-auto fixed inset-x-0 bottom-0 left-0 right-0 w-full z-[60] h-[84dvh] max-h-[84dvh] rounded-t-[28px] bg-white/20 dark:bg-[#151A22]/20 backdrop-blur-2xl backdrop-saturate-150 border border-[#17202B]/20 dark:border-white/20 shadow-[0_-16px_48px_rgba(23,32,43,0.16),inset_0_1px_0_rgba(255,255,255,0.6)] dark:shadow-[0_-16px_48px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.18)] flex flex-col overflow-hidden text-[#17202B] dark:text-[#F4F6F8] selection:bg-[#087F79]/20 dark:selection:bg-[#55D6C8]/25
                 sm:static sm:inset-auto sm:left-auto sm:right-auto sm:mb-3 sm:w-[376px] sm:max-h-[520px] sm:h-[58vh] sm:rounded-[26px]"
             >
               {/* Mobile Drag Handle */}
               <div className="w-10 h-1 rounded-full bg-[#17202B]/25 dark:bg-white/30 mx-auto mt-2.5 sm:hidden shrink-0" aria-hidden="true" />
 
               {/* Header */}
-              <div className="px-4 py-3 sm:px-4 sm:py-3 bg-[#FFFFFF]/80 dark:bg-[#151A22]/85 backdrop-blur-md border-b border-[#17202B]/10 dark:border-white/[0.09] flex items-center justify-between relative z-10 shrink-0">
+              <div className="px-4 py-3 sm:px-4 sm:py-3 bg-white/20 dark:bg-[#151A22]/25 backdrop-blur-xl border-b border-[#17202B]/15 dark:border-white/15 flex items-center justify-between relative z-10 shrink-0">
                 <div className="flex items-center space-x-2.5">
                   <LiquidAIOrb variant="header" showStatus={true} animateCore={!prefersReducedMotion} />
                   <div>
@@ -1240,10 +1240,10 @@ export const ProsenjitChatbot = () => {
                         </div>
                       )}
                       <div
-                        className={`p-3 rounded-2xl leading-relaxed ${
+                        className={`p-3 rounded-2xl leading-relaxed backdrop-blur-md ${
                           msg.sender === 'user'
-                            ? 'bg-[#17202B] dark:bg-[#1D242E] border border-[#17202B]/20 dark:border-[#55D6C8]/30 shadow-sm text-[#F4F6F8] font-mono text-[11px] rounded-br-sm'
-                            : 'bg-[#E8EDF1]/90 dark:bg-[#1D242E]/90 border border-[#17202B]/10 dark:border-white/[0.09] text-[#17202B] dark:text-[#F4F6F8] rounded-bl-sm text-[11.5px]'
+                            ? 'bg-[#17202B]/70 dark:bg-[#1D242E]/45 border border-[#17202B]/25 dark:border-[#55D6C8]/35 shadow-sm text-[#F4F6F8] font-mono text-[11px] rounded-br-sm'
+                            : 'bg-white/30 dark:bg-[#1D242E]/30 border border-[#17202B]/15 dark:border-white/20 text-[#17202B] dark:text-[#F4F6F8] rounded-bl-sm text-[11.5px]'
                         }`}
                       >
                         <div className="whitespace-pre-wrap font-sans">
@@ -1284,7 +1284,7 @@ export const ProsenjitChatbot = () => {
                                   download={act.download}
                                   target={act.external ? "_blank" : "_self"}
                                   rel={act.external ? "noopener noreferrer" : ""}
-                                  className="inline-flex items-center space-x-1.5 text-[10px] font-mono font-semibold px-2.5 py-1 rounded-full liquid-glass-well text-[#17202B] dark:text-[#F4F6F8] hover:border-[#087F79]/40 dark:hover:border-[#55D6C8]/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087F79] dark:focus-visible:ring-[#55D6C8]"
+                                  className="inline-flex items-center space-x-1.5 text-[10px] font-mono font-semibold px-2.5 py-1 rounded-full bg-white/25 dark:bg-[#151A22]/30 backdrop-blur-sm border border-[#17202B]/20 dark:border-white/20 text-[#17202B] dark:text-[#F4F6F8] hover:border-[#087F79]/45 dark:hover:border-[#55D6C8]/45 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087F79] dark:focus-visible:ring-[#55D6C8]"
                                 >
                                   <ActionChipIcon type={act.icon} className="w-3 h-3 text-[#087F79] dark:text-[#55D6C8] shrink-0" />
                                   <span>{act.label}</span>
@@ -1294,7 +1294,7 @@ export const ProsenjitChatbot = () => {
                                   key={aIdx}
                                   type="button"
                                   onClick={() => handleSend(act.query)}
-                                  className="inline-flex items-center space-x-1.5 text-[10px] font-mono font-medium px-2.5 py-1 rounded-full liquid-glass-well text-[#17202B] dark:text-[#F4F6F8] hover:border-[#087F79]/40 dark:hover:border-[#55D6C8]/40 transition-colors text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087F79] dark:focus-visible:ring-[#55D6C8]"
+                                  className="inline-flex items-center space-x-1.5 text-[10px] font-mono font-medium px-2.5 py-1 rounded-full bg-white/25 dark:bg-[#151A22]/30 backdrop-blur-sm border border-[#17202B]/20 dark:border-white/20 text-[#17202B] dark:text-[#F4F6F8] hover:border-[#087F79]/45 dark:hover:border-[#55D6C8]/45 transition-colors text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087F79] dark:focus-visible:ring-[#55D6C8]"
                                 >
                                   <ActionChipIcon type={act.icon} className="w-3 h-3 text-[#087F79] dark:text-[#55D6C8] shrink-0" />
                                   <span>{act.label}</span>
@@ -1315,7 +1315,7 @@ export const ProsenjitChatbot = () => {
                 {isTyping && (
                   <div className="flex items-center space-x-2">
                     <LiquidAIOrb variant="avatar" animateCore={!prefersReducedMotion} />
-                    <div className="px-3 py-2.5 rounded-2xl bg-[#E8EDF1]/90 dark:bg-[#1D242E]/90 border border-[#17202B]/10 dark:border-white/[0.09] rounded-bl-sm flex items-center space-x-1.5">
+                    <div className="px-3 py-2.5 rounded-2xl bg-white/30 dark:bg-[#1D242E]/30 backdrop-blur-md border border-[#17202B]/15 dark:border-white/20 rounded-bl-sm flex items-center space-x-1.5">
                       <span className={`w-1.5 h-1.5 rounded-full bg-[#087F79] dark:bg-[#55D6C8] ${prefersReducedMotion ? '' : 'animate-pulse'}`} />
                       <span className={`w-1.5 h-1.5 rounded-full bg-[#5B6573] dark:bg-[#A7B0BC] ${prefersReducedMotion ? '' : 'animate-pulse delay-150'}`} />
                       <span className={`w-1.5 h-1.5 rounded-full bg-[#087F79] dark:bg-[#55D6C8] ${prefersReducedMotion ? '' : 'animate-pulse delay-300'}`} />
@@ -1334,7 +1334,7 @@ export const ProsenjitChatbot = () => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 10 }}
                     onClick={scrollToBottom}
-                    className="absolute bottom-16 sm:bottom-14 right-4 z-20 px-3 py-1.5 rounded-full liquid-glass-strong text-[#17202B] dark:text-[#F4F6F8] font-mono text-[10px] font-semibold flex items-center space-x-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087F79] dark:focus-visible:ring-[#55D6C8]"
+                    className="absolute bottom-16 sm:bottom-14 right-4 z-20 px-3 py-1.5 rounded-full bg-white/35 dark:bg-[#151A22]/40 backdrop-blur-xl border border-[#17202B]/20 dark:border-white/20 shadow-sm text-[#17202B] dark:text-[#F4F6F8] font-mono text-[10px] font-semibold flex items-center space-x-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087F79] dark:focus-visible:ring-[#55D6C8]"
                   >
                     <span>Scroll to bottom</span>
                     <span className="text-[10px]">&darr;</span>
@@ -1343,7 +1343,7 @@ export const ProsenjitChatbot = () => {
               </AnimatePresence>
 
               {/* Input Bar with Safe Area Handling */}
-              <div className="p-3 sm:p-2.5 bg-[#FFFFFF]/85 dark:bg-[#151A22]/85 backdrop-blur-md border-t border-[#17202B]/10 dark:border-white/[0.09] relative z-10 shrink-0 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:pb-2.5">
+              <div className="p-3 sm:p-2.5 bg-white/20 dark:bg-[#151A22]/25 backdrop-blur-xl border-t border-[#17202B]/15 dark:border-white/15 relative z-10 shrink-0 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:pb-2.5">
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
@@ -1359,7 +1359,7 @@ export const ProsenjitChatbot = () => {
                       onChange={(e) => setInputValue(e.target.value)}
                       placeholder="Ask about projects, math, weather, or time..."
                       aria-label="Ask P.A.I. a question"
-                      className="w-full liquid-glass-well rounded-full px-3.5 py-2 text-xs sm:text-[11px] text-[#17202B] dark:text-[#F4F6F8] placeholder-[#5B6573]/75 dark:placeholder-[#A7B0BC]/70 focus:outline-none focus:border-[#087F79] dark:focus:border-[#55D6C8] focus:ring-2 focus:ring-[#087F79]/25 dark:focus:ring-[#55D6C8]/25 transition-colors font-mono"
+                      className="w-full bg-white/25 dark:bg-[#1D242E]/30 backdrop-blur-md border border-[#17202B]/20 dark:border-white/20 rounded-full px-3.5 py-2 text-xs sm:text-[11px] text-[#17202B] dark:text-[#F4F6F8] placeholder-[#5B6573]/80 dark:placeholder-[#A7B0BC]/75 focus:outline-none focus:border-[#087F79] dark:focus:border-[#55D6C8] focus:ring-2 focus:ring-[#087F79]/25 dark:focus:ring-[#55D6C8]/25 transition-colors font-mono"
                     />
                   </div>
                   <button
