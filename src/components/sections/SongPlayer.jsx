@@ -6,13 +6,11 @@ import {
   Music2,
   Pause,
   Play,
-  Plus,
   Repeat,
   Rewind,
   Shuffle,
   SkipBack,
   SkipForward,
-  Trash2,
   Volume2,
   VolumeX,
 } from 'lucide-react';
@@ -24,7 +22,6 @@ import {
   formatTime,
   getNextTrackIndex,
   loadBundledMusicTracks,
-  parseTrackFromFilename,
 } from '../../services/musicPlayerService';
 
 const SEEK_STEP_SECONDS = 10;
@@ -40,20 +37,17 @@ export const SongPlayer = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(() => initialPlaylist[0]?.duration || 30);
+  const [duration, setDuration] = useState(() => initialPlaylist[0]?.duration || 0);
   const [shuffle, setShuffle] = useState(false);
   const [loopMode, setLoopMode] = useState('all'); // 'off' | 'all' | 'one'
   const [isMuted, setIsMuted] = useState(false);
   const [volume, setVolume] = useState(0.7);
   const [showQueue, setShowQueue] = useState(false);
   const [showIntroNotice, setShowIntroNotice] = useState(false);
-  const [isDraggingOver, setIsDraggingOver] = useState(false);
   const [audioError, setAudioError] = useState('');
 
   const audioRef = useRef(null);
   const synthRef = useRef(null);
-  const fileInputRef = useRef(null);
-  const blobUrlsRef = useRef([]);
 
   // Show the floating popup banner once on initial visit, stay for 4 seconds, then fade out
   useEffect(() => {
@@ -85,15 +79,13 @@ export const SongPlayer = () => {
     return synthRef.current;
   }, []);
 
-  // Cleanup Web Audio context & temporary object URLs on unmount
+  // Cleanup the Web Audio context on unmount
   useEffect(() => {
-    const urls = blobUrlsRef.current;
     return () => {
       if (synthRef.current) {
         synthRef.current.dispose();
         synthRef.current = null;
       }
-      urls.forEach((url) => URL.revokeObjectURL(url));
     };
   }, []);
 
@@ -257,59 +249,6 @@ export const SongPlayer = () => {
     handleSeek(currentTime + delta);
   };
 
-  const appendAudioFiles = (fileList) => {
-    const files = Array.from(fileList || []).filter(
-      (f) => f.type.startsWith('audio/') || /\.(mp3|wav|ogg|m4a|flac|aac)$/i.test(f.name)
-    );
-    if (!files.length) return;
-
-    const newTracks = files.map((file, idx) => {
-      const objectUrl = URL.createObjectURL(file);
-      blobUrlsRef.current.push(objectUrl);
-      const parsed = parseTrackFromFilename(file.name);
-      return {
-        id: `uploaded-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
-        title: parsed.title,
-        artist: parsed.artist === 'Local Audio' ? 'Added Track' : parsed.artist,
-        album: 'Local Queue',
-        src: objectUrl,
-        duration: 0,
-        isCustomUpload: true,
-      };
-    });
-
-    const insertIndex = playlist.length;
-    setPlaylist((prev) => [...prev, ...newTracks]);
-    setAudioError('');
-    setCurrentIndex(insertIndex);
-    setCurrentTime(0);
-    setDuration(0);
-    setIsPlaying(true);
-    setShowQueue(true);
-  };
-
-  const handleRemoveUploadedTrack = (idxToRemove, e) => {
-    e.stopPropagation();
-    if (playlist.length <= 1) return;
-    const removed = playlist[idxToRemove];
-    if (removed?.src && removed.src.startsWith('blob:')) {
-      URL.revokeObjectURL(removed.src);
-    }
-
-    const updated = playlist.filter((_, i) => i !== idxToRemove);
-    setPlaylist(updated);
-
-    if (idxToRemove === currentIndex) {
-      stopAllAudioSources();
-      const fallbackIndex = Math.max(0, idxToRemove - 1);
-      setCurrentIndex(fallbackIndex);
-      setCurrentTime(0);
-      setDuration(updated[fallbackIndex]?.duration || 0);
-    } else if (idxToRemove < currentIndex) {
-      setCurrentIndex((prev) => Math.max(0, prev - 1));
-    }
-  };
-
   const trackCountLabel = `${String(currentIndex + 1).padStart(2, '0')} / ${String(playlist.length).padStart(2, '0')}`;
   const loopLabel =
     loopMode === 'one' ? 'Repeat current track (Loop 1)' : loopMode === 'all' ? 'Repeat playlist' : 'Repeat off';
@@ -324,9 +263,11 @@ export const SongPlayer = () => {
       transition={{ duration: 0.45 }}
       className="relative z-10"
     >
-      {/* Hidden native audio element for real MP3 / WAV / local upload tracks */}
+      {/* Native audio element for the bundled full-length MP3 tracks */}
       <audio
         ref={audioRef}
+        src={currentTrack?.src || undefined}
+        preload="metadata"
         onTimeUpdate={() => {
           if (audioRef.current) {
             setCurrentTime(audioRef.current.currentTime || 0);
@@ -347,18 +288,6 @@ export const SongPlayer = () => {
             setAudioError('Audio file could not be loaded');
             setIsPlaying(false);
           }
-        }}
-      />
-
-      <input
-        ref={fileInputRef}
-        type="file"
-        accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac"
-        multiple
-        className="hidden"
-        onChange={(e) => {
-          appendAudioFiles(e.target.files);
-          e.target.value = '';
         }}
       />
 
@@ -393,23 +322,7 @@ export const SongPlayer = () => {
         </AnimatePresence>
       </div>
 
-      <div
-        onDragOver={(e) => {
-          e.preventDefault();
-          setIsDraggingOver(true);
-        }}
-        onDragLeave={() => setIsDraggingOver(false)}
-        onDrop={(e) => {
-          e.preventDefault();
-          setIsDraggingOver(false);
-          appendAudioFiles(e.dataTransfer.files);
-        }}
-        className={`glass-panel rounded-3xl px-3.5 py-4 sm:px-7 sm:py-5 transition-all duration-300 ${
-          isDraggingOver
-            ? 'ring-2 ring-[#087F79] dark:ring-[#55D6C8] scale-[1.005]'
-            : ''
-        }`}
-      >
+      <div className="glass-panel rounded-3xl px-3.5 py-4 sm:px-7 sm:py-5 transition-all duration-300">
         {/* Main Floating Vinyl Deck */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-7">
           {/* Left Zone: Turntable Vinyl Disk + Tonearm + Song Meta */}
@@ -660,8 +573,8 @@ export const SongPlayer = () => {
                   type="button"
                   onClick={() => setShowQueue((prev) => !prev)}
                   aria-expanded={showQueue}
-                  aria-label="Toggle playlist and add songs"
-                  title="Playlist & Add Song"
+                  aria-label="Toggle playlist"
+                  title="Playlist"
                   className={`p-1.5 sm:p-2 rounded-full transition-colors ${
                     showQueue
                       ? 'bg-[#087F79]/15 text-[#087F79] dark:bg-[#55D6C8]/15 dark:text-[#55D6C8]'
@@ -691,14 +604,6 @@ export const SongPlayer = () => {
                     Queue ({playlist.length} tracks)
                   </span>
 
-                  <button
-                    type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-semibold bg-[#087F79]/15 text-[#087F79] dark:bg-[#55D6C8]/15 dark:text-[#55D6C8] hover:bg-[#087F79]/25 dark:hover:bg-[#55D6C8]/25 transition-colors"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                    <span>Add Song (.mp3/.wav)</span>
-                  </button>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
@@ -746,16 +651,6 @@ export const SongPlayer = () => {
                           <span className="font-mono text-[10px] text-[#5B6573] dark:text-[#A7B0BC] tabular-nums">
                             {track.duration ? formatTime(track.duration) : '--:--'}
                           </span>
-                          {track.isCustomUpload && (
-                            <button
-                              type="button"
-                              aria-label={`Remove ${track.title}`}
-                              onClick={(e) => handleRemoveUploadedTrack(idx, e)}
-                              className="p-1 rounded-full text-[#5B6573] hover:text-rose-500 transition-colors"
-                            >
-                              <Trash2 className="w-3 h-3" />
-                            </button>
-                          )}
                         </div>
                       </div>
                     );

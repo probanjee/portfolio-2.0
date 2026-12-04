@@ -396,34 +396,31 @@ export const portfolioData = {
   // Add permanent portfolio songs in two easy ways:
   // 1) Drop .mp3/.wav/.ogg/.m4a files into `src/assets/music/` (auto-detected automatically), OR
   // 2) Put files in `public/assets/music/your-song.mp3` and update `src` below.
-  // Default tracks stream official 30s AAC audio previews cleanly.
+  // Full tracks are bundled locally in public/assets/music.
   playlist: [
     {
       id: "loser-tame-impala",
       title: "Loser",
       artist: "Tame Impala",
       album: "Loser · Single",
-      duration: 30,
-      synthPreset: "midnight",
-      src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4c/fd/bc/4cfdbc05-8385-dcca-13d7-c15b0b81d644/mzaf_343675252092765252.plus.aac.p.m4a"
+      duration: 223.104,
+      src: "/assets/music/tame-impala-loser.mp3"
     },
     {
       id: "starboy-the-weeknd-daft-punk",
       title: "Starboy",
       artist: "The Weeknd, Daft Punk",
       album: "Starboy",
-      duration: 30,
-      synthPreset: "cipher",
-      src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/11/71/d6/1171d6ad-3c96-e027-2af6-58028426588c/mzaf_15137631797407745471.plus.aac.p.m4a"
+      duration: 230.472,
+      src: "/assets/music/starboy-weeknd-daft-punk.mp3"
     },
     {
       id: "gone-gone-gone-phillip-phillips",
       title: "Gone, Gone, Gone",
       artist: "Phillip Phillips",
       album: "The World from the Side of the Moon",
-      duration: 30,
-      synthPreset: "kernel",
-      src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a8/68/21/a86821f1-cf17-28df-f335-9e0d2884c966/mzaf_17505643041428239677.plus.aac.p.m4a"
+      duration: 222.96,
+      src: "/assets/music/phillip-phillips-gone-gone-gone.mp3"
     }
   ]
 };
