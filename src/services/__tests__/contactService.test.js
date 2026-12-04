@@ -69,6 +69,32 @@ describe('contactService', () => {
       expect(custom.has('https://probanjee.vercel.app')).toBe(false);
     });
 
+    it('allows only the exact Vercel deployment and production hostnames', () => {
+      const origins = getAllowedOrigins({
+        CORS_ORIGINS: 'https://custom.example.com',
+        VERCEL_URL: 'portfolio-preview-abc.vercel.app',
+        VERCEL_PROJECT_PRODUCTION_URL: 'portfolio.example.com',
+        VERCEL_BRANCH_URL: 'portfolio-git-main.vercel.app',
+      });
+
+      expect(origins.has('https://custom.example.com')).toBe(true);
+      expect(origins.has('https://portfolio-preview-abc.vercel.app')).toBe(true);
+      expect(origins.has('https://portfolio.example.com')).toBe(true);
+      expect(origins.has('https://portfolio-git-main.vercel.app')).toBe(true);
+      expect(origins.has('https://unrelated.vercel.app')).toBe(false);
+    });
+
+    it('uses HTTP for local Vercel development hosts', () => {
+      const origins = getAllowedOrigins({ VERCEL_URL: 'localhost:3000' });
+      expect(origins.has('http://localhost:3000')).toBe(true);
+      expect(origins.has('https://localhost:3000')).toBe(false);
+    });
+
+    it('ignores malformed Vercel host values', () => {
+      const origins = getAllowedOrigins({ VERCEL_URL: 'evil.example/path' });
+      expect(origins.has('https://evil.example')).toBe(false);
+    });
+
     it('prefers RESEND_API_KEY when present and rejects placeholders', () => {
       expect(
         getMailConfig({
