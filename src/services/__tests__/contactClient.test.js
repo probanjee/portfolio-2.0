@@ -10,7 +10,7 @@ const SAMPLE_PAYLOAD = {
 };
 
 describe('contactClient', () => {
-    it('submits strictly to /api/contact with omit credentials and no exposed keys', async () => {
+    it('submits strictly to /api/contact with same-origin credentials and no exposed keys', async () => {
       const fetchFn = vi.fn().mockResolvedValue({
         ok: true,
         status: 200,
@@ -26,7 +26,7 @@ describe('contactClient', () => {
       });
       expect(fetchFn).toHaveBeenCalledTimes(1);
       expect(fetchFn.mock.calls[0][0]).toBe('/api/contact');
-      expect(fetchFn.mock.calls[0][1].credentials).toBe('omit');
+      expect(fetchFn.mock.calls[0][1].credentials).toBe('same-origin');
     });
 
       it('throws the server error message when /api/contact rejects the submission', async () => {

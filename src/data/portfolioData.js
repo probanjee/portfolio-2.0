@@ -257,6 +257,13 @@ export const portfolioData = {
 
   certifications: [
     {
+      title: "Build with Codex",
+      issuer: "OpenAI · GeeksforGeeks",
+      category: "AI & Cloud",
+      imageUrl: "/assets/certificates/openai-gfg-build-with-codex.jpg",
+      details: "Participated in Build with Codex, organised by GeeksforGeeks, and built a project using Codex."
+    },
+    {
       title: "Gen AI Tools — Gold Assessment & Scorecard",
       issuer: "FutureSkills Prime · MeitY & Nasscom",
       category: "AI & Cloud",

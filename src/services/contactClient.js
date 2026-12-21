@@ -27,7 +27,9 @@ export const submitContactForm = async (payload, options = {}) => {
       Accept: 'application/json',
       'Content-Type': 'application/json',
     },
-    credentials: 'omit',
+    // Keep same-origin Vercel Authentication cookies for protected preview deployments.
+    // Cross-origin credentials are not sent because this request stays on the current origin.
+    credentials: 'same-origin',
     body: JSON.stringify(payload),
   });
 
