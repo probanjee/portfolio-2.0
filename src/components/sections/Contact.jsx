@@ -106,8 +106,8 @@ export const Contact = () => {
       setPacketStatus('DELIVERED');
       setConsoleLogs((prev) => [
         ...prev.slice(-4),
-        result.provider === 'formsubmit'
-          ? '[SUCCESS] FormSubmit relay accepted the message.'
+        result.provider === 'web3forms'
+          ? '[SUCCESS] Web3Forms accepted the message.'
           : '[SUCCESS] Contact service accepted the message.',
         '[DELIVERED] Email sent to Prosun Banerjee.',
         `[SUCCESS] ${result.message || 'Message delivered successfully.'}`

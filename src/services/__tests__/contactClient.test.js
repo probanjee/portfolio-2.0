@@ -1,5 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
-import { FORMSUBMIT_ENDPOINT, submitContactForm } from '../contactClient';
+import {
+  DEFAULT_WEB3FORMS_ACCESS_KEY,
+  WEB3FORMS_ENDPOINT,
+  submitContactForm,
+} from '../contactClient';
 
 const SAMPLE_PAYLOAD = {
   name: 'Ada Lovelace',
@@ -45,7 +49,7 @@ describe('contactClient', () => {
     }
   });
 
-  it('falls back to FormSubmit AJAX when /api/contact is unconfigured (503)', async () => {
+  it('falls back to Web3Forms FormData when /api/contact is unconfigured (503)', async () => {
     const onFallback = vi.fn();
     const fetchFn = vi
       .fn()
@@ -64,37 +68,35 @@ describe('contactClient', () => {
         status: 200,
         headers: new Headers({ 'content-type': 'application/json' }),
         json: async () => ({
-          success: 'true',
-          message: 'The form was submitted successfully.',
+          success: true,
+          message: 'Email sent successfully!',
         }),
       });
 
     const result = await submitContactForm(SAMPLE_PAYLOAD, { fetchFn, onFallback });
 
     expect(result).toEqual({
-      provider: 'formsubmit',
-      message: 'The form was submitted successfully.',
+      provider: 'web3forms',
+      message: 'Email sent successfully!',
     });
     expect(onFallback).toHaveBeenCalledTimes(1);
     expect(fetchFn).toHaveBeenCalledTimes(2);
-    expect(fetchFn.mock.calls[1][0]).toBe(FORMSUBMIT_ENDPOINT);
+    expect(fetchFn.mock.calls[1][0]).toBe(WEB3FORMS_ENDPOINT);
     expect(fetchFn.mock.calls[1][1].credentials).toBe('omit');
+    expect(fetchFn.mock.calls[1][1].headers).toBeUndefined();
 
-    const body = JSON.parse(fetchFn.mock.calls[1][1].body);
-    expect(body).toMatchObject({
-      name: 'Ada Lovelace',
-      email: 'ada@example.com',
-      subject: 'Collaboration',
-      message: 'Testing server-only contact delivery flow.',
-      _replyto: 'ada@example.com',
-      _subject: 'Portfolio Contact - Collaboration',
-      _template: 'table',
-      _captcha: 'false',
-      _honey: '',
-    });
+    const body = fetchFn.mock.calls[1][1].body;
+    expect(body).toBeInstanceOf(FormData);
+    expect(body.get('access_key')).toBe(DEFAULT_WEB3FORMS_ACCESS_KEY);
+    expect(body.get('name')).toBe('Ada Lovelace');
+    expect(body.get('email')).toBe('ada@example.com');
+    expect(body.get('subject')).toBe('Portfolio Contact - Collaboration');
+    expect(body.get('message')).toBe('Testing server-only contact delivery flow.');
+    expect(body.get('from_name')).toBe('Ada Lovelace (Portfolio)');
+    expect(body.get('replyto')).toBe('ada@example.com');
   });
 
-  it('surfaces FormSubmit activation or failure messages instead of faking success', async () => {
+  it('surfaces real Web3Forms rejection messages instead of masking them with /api/contact errors', async () => {
     const fetchFn = vi
       .fn()
       .mockResolvedValueOnce({
@@ -104,21 +106,17 @@ describe('contactClient', () => {
         json: async () => ({ success: false, message: 'Mail server is not configured yet.' }),
       })
       .mockResolvedValueOnce({
-        ok: true,
-        status: 200,
-        headers: new Headers({ 'content-type': 'application/json' }),
-        json: async () => ({
-          success: 'false',
-          message: 'This form needs Activation. Check your inbox.',
-        }),
+        ok: false,
+        status: 403,
+        headers: new Headers({ 'content-type': 'text/html' }),
       });
 
     await expect(submitContactForm(SAMPLE_PAYLOAD, { fetchFn })).rejects.toThrow(
-      'This form needs Activation. Check your inbox.',
+      'Web3Forms rejected the submission (HTTP 403).',
     );
   });
 
-  it('preserves the primary error when /api/contact returns non-JSON and fallback fails', async () => {
+  it('surfaces a Web3Forms network error instead of masking it with /api/contact errors', async () => {
     const fetchFn = vi
       .fn()
       .mockResolvedValueOnce({
@@ -129,7 +127,7 @@ describe('contactClient', () => {
       .mockRejectedValueOnce(new TypeError('Failed to fetch'));
 
     await expect(submitContactForm(SAMPLE_PAYLOAD, { fetchFn })).rejects.toThrow(
-      'Contact service unavailable (HTTP 503).',
+      'Could not reach Web3Forms from this browser.',
     );
   });
 
