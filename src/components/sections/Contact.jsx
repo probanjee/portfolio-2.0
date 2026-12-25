@@ -96,13 +96,19 @@ export const Contact = () => {
     ]);
 
     try {
-      const result = await submitContactForm(trimmed);
+      const result = await submitContactForm(trimmed, {
+        onFallback: (reason) => {
+          setConsoleLogs((prev) => [...prev.slice(-4), `▶ ${reason}`]);
+        },
+      });
 
       setIsSending(false);
       setPacketStatus('DELIVERED');
       setConsoleLogs((prev) => [
         ...prev.slice(-4),
-        '[SUCCESS] Contact service accepted the message.',
+        result.provider === 'formsubmit'
+          ? '[SUCCESS] FormSubmit relay accepted the message.'
+          : '[SUCCESS] Contact service accepted the message.',
         '[DELIVERED] Email sent to Prosun Banerjee.',
         `[SUCCESS] ${result.message || 'Message delivered successfully.'}`
       ]);
@@ -120,11 +126,14 @@ export const Contact = () => {
     }
   };
 
+  const fallbackSubject = formData.subject.trim() || `Portfolio Inquiry from ${formData.name.trim() || 'Visitor'}`;
+  const fallbackBody = `From: ${formData.name.trim()} (${formData.email.trim()})\n\n${formData.message.trim()}`;
   const mailtoFallbackHref = `mailto:prosunbanerjee8@gmail.com?subject=${encodeURIComponent(
-    formData.subject.trim() || `Portfolio Inquiry from ${formData.name.trim() || 'Visitor'}`
-  )}&body=${encodeURIComponent(
-    `From: ${formData.name.trim()} (${formData.email.trim()})\n\n${formData.message.trim()}`
-  )}`;
+    fallbackSubject
+  )}&body=${encodeURIComponent(fallbackBody)}`;
+  const gmailComposeHref = `https://mail.google.com/mail/?view=cm&fs=1&to=prosunbanerjee8@gmail.com&su=${encodeURIComponent(
+    fallbackSubject
+  )}&body=${encodeURIComponent(fallbackBody)}`;
 
   return (
     <section id="contact" className="scroll-mt-24 py-16 sm:py-24 relative overflow-hidden">
@@ -399,12 +408,22 @@ export const Contact = () => {
                           <ShieldAlert className="w-4 h-4 mr-1.5 shrink-0" />
                           {errorMessage || 'SEND FAILED. PLEASE TRY AGAIN.'}
                         </span>
-                        <a
-                          href={mailtoFallbackHref}
-                          className="inline-flex items-center text-[9px] text-[#087F79] dark:text-[#55D6C8] hover:underline pl-5"
-                        >
-                          Open in your mail app instead &rarr;
-                        </a>
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pl-5">
+                          <a
+                            href={mailtoFallbackHref}
+                            className="inline-flex items-center text-[9px] text-[#087F79] dark:text-[#55D6C8] hover:underline"
+                          >
+                            Open in your mail app &rarr;
+                          </a>
+                          <a
+                            href={gmailComposeHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center text-[9px] text-[#087F79] dark:text-[#55D6C8] hover:underline"
+                          >
+                            Open in Gmail &rarr;
+                          </a>
+                        </div>
                       </div>
                     ) : (
                       <span className="text-[#5B6573] dark:text-[#A7B0BC] flex items-center uppercase tracking-widest">
