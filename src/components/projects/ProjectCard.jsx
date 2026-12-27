@@ -25,10 +25,54 @@ export const ProjectCard = ({ project, isFeatured }) => {
   const topTags = (project.tags || []).slice(0, 4);
   const extraTagCount = Math.max(0, (project.tags?.length || 0) - topTags.length);
 
+  const hasLiveDemo = Boolean(project.demoLink && project.demoLink !== '#');
+  const previewContent = project.previewImage && (
+    <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#F7F4EF] dark:bg-[#0B0D10] border border-[#17202B]/12 dark:border-white/10 shadow-sm">
+      <img
+        src={project.previewImage}
+        alt={`${project.title} live preview screenshot`}
+        loading="lazy"
+        className="w-full h-full object-cover object-top transition-transform duration-300 group-hover/preview:scale-[1.03]"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 group-hover/preview:opacity-100 group-focus-visible/preview:opacity-100 transition-opacity duration-200 flex items-end justify-end p-2.5">
+        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold bg-black/80 text-white border border-white/25 backdrop-blur-sm">
+          <span>{hasLiveDemo ? 'Live Preview' : 'Case Study'}</span>
+          {hasLiveDemo ? (
+            <ExternalLink className="w-3 h-3" aria-hidden="true" />
+          ) : (
+            <ChevronRight className="w-3 h-3" aria-hidden="true" />
+          )}
+        </span>
+      </div>
+    </div>
+  );
+
+  const previewThumbnail = project.previewImage ? (
+    hasLiveDemo ? (
+      <a
+        href={project.demoLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Open live preview of ${project.title}`}
+        className="block group/preview rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087F79] dark:focus-visible:ring-[#55D6C8]"
+      >
+        {previewContent}
+      </a>
+    ) : (
+      <Link
+        to={`/projects/${pathId}`}
+        aria-label={`View case study for ${project.title}`}
+        className="block group/preview rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087F79] dark:focus-visible:ring-[#55D6C8]"
+      >
+        {previewContent}
+      </Link>
+    )
+  ) : null;
+
   return (
-    <div className={`h-full group ${isFeatured ? 'md:col-span-2' : 'col-span-1'}`}>
+    <div className="h-full group">
       <article className="relative glass-panel card-hover-effect rounded-2xl p-5 sm:p-6 h-full flex flex-col justify-between space-y-5">
-        {/* Top Row: Icon + Quiet Category/Featured Label */}
+        {/* Top Row: Icon + Quiet Category/Featured Label + Optional Preview Thumbnail */}
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
@@ -46,6 +90,8 @@ export const ProjectCard = ({ project, isFeatured }) => {
               </span>
             )}
           </div>
+
+          {previewThumbnail}
 
           {/* Primary Focus: Project Name & Concise Description */}
           <div className="space-y-2">
