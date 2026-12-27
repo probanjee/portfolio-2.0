@@ -32,9 +32,10 @@ export const Projects = () => {
         </div>
 
         {/* PROJECTS RESPONSIVE GRID */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-start pointer-events-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 pointer-events-auto">
           {projects.map((proj, idx) => {
             const isFeatured = proj.id === 'honeypot-system' || proj.id === 'sqlsense';
+            const isOddTrailingCard = projects.length % 2 === 1 && idx === projects.length - 1;
             return (
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
@@ -42,6 +43,7 @@ export const Projects = () => {
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                 key={proj.id}
+                className={`h-full ${isOddTrailingCard ? 'md:col-span-2 md:w-[calc(50%-1rem)] md:mx-auto' : ''}`}
               >
                 <ProjectCard project={proj} isFeatured={isFeatured} />
               </motion.div>

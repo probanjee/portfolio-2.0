@@ -97,6 +97,23 @@ export const portfolioData = {
       demoLink: "https://sql-sense-understand-sql-instantly-three.vercel.app/"
     },
     {
+      id: "api-automation-generator",
+      title: "Dynamic API Middleware Generator",
+      category: "Full-Stack Automation",
+      previewImage: "/assets/projects/apiforge-preview.jpg",
+      shortDescription: "An automated full-stack tooling application that dynamically generates API endpoints from schemas.",
+      longDescription: "Created a developer productivity web tool that takes JSON schema representations and automatically scaffolds Node.js/Express controllers, routing models, and query handlers, generating zip packages for direct server injection.",
+      icon: "CodeXml",
+      tags: ["JavaScript", "Node.js", "Express", "API Automation", "React", "TailwindCSS"],
+      metrics: {
+        devSpeedup: "Reduces basic API setup by 80%",
+        outputType: "Clean modular JS (ESM)",
+        features: "Automatic CRUD mapping"
+      },
+      codeLink: "https://github.com/probanjee/Dynamic-API-Genarator",
+      demoLink: "https://apiforge-ivory.vercel.app/"
+    },
+    {
       id: "honeypot-system",
       title: "VIGILANCE Enterprise Honeypot Platform",
       category: "Cybersecurity & Data Pipelines",
@@ -176,23 +193,6 @@ export const portfolioData = {
       },
       codeLink: "https://github.com/probanjee/Heuristic-Workout-App",
       demoLink: "https://heuristic-workout-app-seven.vercel.app/"
-    },
-    {
-      id: "api-automation-generator",
-      title: "Dynamic API Middleware Generator",
-      category: "Full-Stack Automation",
-      previewImage: "/assets/projects/apiforge-preview.jpg",
-      shortDescription: "An automated full-stack tooling application that dynamically generates API endpoints from schemas.",
-      longDescription: "Created a developer productivity web tool that takes JSON schema representations and automatically scaffolds Node.js/Express controllers, routing models, and query handlers, generating zip packages for direct server injection.",
-      icon: "CodeXml",
-      tags: ["JavaScript", "Node.js", "Express", "API Automation", "React", "TailwindCSS"],
-      metrics: {
-        devSpeedup: "Reduces basic API setup by 80%",
-        outputType: "Clean modular JS (ESM)",
-        features: "Automatic CRUD mapping"
-      },
-      codeLink: "https://github.com/probanjee/Dynamic-API-Genarator",
-      demoLink: "https://apiforge-ivory.vercel.app/"
     }
   ],
 
