@@ -166,6 +166,7 @@ export const portfolioData = {
       id: "file-encryption-tool",
       title: "Secure Cryptographic File Engine",
       category: "C++ Systems & Cryptography",
+      previewImage: "/assets/projects/file-encryption-preview.png",
       shortDescription: "A high-performance file encryption and decryption engine built in modern C++ featuring custom stream ciphers and buffer streaming.",
       longDescription: "Engineered a robust low-level C++ cryptography system that processes binary and text files using key-based stream cipher algorithms and RAII memory buffer streaming. Supports fast symmetrical encryption and decryption with SHA-256 integrity validation for multi-gigabyte files.",
       icon: "FileKey",
