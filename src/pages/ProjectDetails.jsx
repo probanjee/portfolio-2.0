@@ -159,10 +159,10 @@ LIMIT 10;`);
       challenges: "Ensuring data integrity during streaming and preventing buffer underflows or corrupted decryption outputs. Solved by engineering pre-flight file header integrity markers and SHA-256 checksum headers that validate stream block alignment before payload processing."
     },
     'workout-planning-app': {
-      problem: "Standard wellness apps construct fixed schedule plans. If users hit inevitable schedule conflicts, the software fails to adapt, inducing user frustration and leading directly to routine abandonment.",
-      architecture: "A decoupled Python utility operating as a localized service. The system parses local JSON databases containing physical threshold levels and calendars. When a workout is skipped, a heuristic adapter recalculates targets, using a rule-based system to reschedule activities.",
-      decisions: "Designed utilizing Python to leverage lightweight built-in libraries. Opted for local JSON files rather than external cloud database engines to guarantee absolute user privacy and ensure instant offline responsiveness.",
-      challenges: "Triggering OS-level background desktop toast alerts blocked the main scheduling thread, causing lags in CLI interactions. Solved by decoupling system warning alerts into dedicated background workers utilizing Python's `threading` modules."
+      problem: "Fixed workout schedules and static fitness apps do not adapt to sleep, recovery, or available equipment—and logging sets often breaks in low-connectivity environments where offline queuing is required.",
+      architecture: "A full-stack TypeScript PWA with React 19 (19.2.1), Vite 7, Wouter 3, Tailwind CSS v4, Radix UI primitives, Framer Motion 12, and Recharts 2 on the frontend, communicating through TanStack Query 5, tRPC 11, React Hook Form 7, Zod 4, and SuperJSON to an ESM Node.js / Express 4 + tRPC 11 backend bundled with esbuild (standalone dist/server.js or Vercel serverless build/vercel-api.js via api/index.js). Persistence runs on Neon Serverless PostgreSQL with Drizzle ORM 0.44 and drizzle-kit 0.31, paired with Vercel Blob 3 object storage, a Gemini / AI Gateway LLM coaching backend (Streamdown markdown rendering), Web Speech API Female/Male voice coaching, local public-domain exercise GIFs (yuhonas/free-exercise-db), and a local muted showcase MP4.",
+      decisions: "End-to-end typed contracts connect client forms and queries directly to tRPC 11 procedures and Drizzle schemas. Security uses custom JWT sessions (jose 6, 7-day HTTP-only cookies with sessionVersion revocation), OWASP scrypt password hashing, HMAC-SHA256 OTP codes sent through Nodemailer 11, Google OAuth, Cloudflare Turnstile bot verification, custom rate limiting, and CSP/security headers.",
+      challenges: "Keeping workout logging reliable offline while maintaining session security and CI hygiene: handled via a Web App Manifest, custom Service Worker (sw.js), and a localStorage offline workout set queue with automatic reconnect sync; sessionVersion-backed JWT revocation on the server; and automated verification with Vitest 2, jsdom 30, Testing Library, TypeScript (tsc --noEmit), Prettier 3, pnpm 10, and GitHub Actions CI on Vercel."
     },
     'api-automation-generator': {
       problem: "Scaffolding backend endpoints, Express models, routes, database connections, and validation checks takes developers hours of repetitive, manual boilerplate drafting, which is highly prone to human script syntax errors.",
@@ -375,8 +375,8 @@ LIMIT 10;`);
         </div>
 
         <div className="p-2.5 liquid-glass-well rounded-2xl flex justify-between items-center text-[9px] font-mono">
-          <span className="text-slate-500 dark:text-slate-400 uppercase tracking-wider font-bold">PROGRESS FORECASTER:</span>
-          <span className="text-emerald-600 dark:text-emerald-400 font-bold">Estimated capability: {workoutGoal === 'strength' ? '+15% 1RM strength gain' : '+4.5 lbs mass forecast'}</span>
+          <span className="text-slate-500 dark:text-slate-400 uppercase tracking-wider font-bold">NOTE:</span>
+          <span className="text-slate-700 dark:text-slate-300 font-semibold">Interactive UI concept preview (illustrative)</span>
         </div>
       </div>
     );
@@ -791,6 +791,11 @@ LIMIT 10;`);
           <span>SECURE SEC_AUDIT VERIFIED</span>
         </div>
         <h1 className="text-4xl sm:text-6xl font-black tracking-tight leading-[1.05] text-slate-900 dark:text-slate-100">{project.title}</h1>
+        {project.slogan && (
+          <p className="text-sm sm:text-base font-mono italic font-semibold text-[#087F79] dark:text-[#55D6C8]">
+            &ldquo;{project.slogan}&rdquo;
+          </p>
+        )}
         <p className="text-base sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed font-sans max-w-4xl font-medium">{project.shortDescription}</p>
       </div>
 
@@ -921,6 +926,38 @@ LIMIT 10;`);
             </p>
           </Card>
 
+          {/* Full Tech Stack Breakdown (when provided) */}
+          {project.techStack && project.techStack.length > 0 && (
+            <Card hoverEffect={false} className="p-6 sm:p-8 space-y-5">
+              <div className="flex items-center space-x-2 text-blue-600 dark:text-sky-400">
+                <Layers className="w-4 h-4" />
+                <h3 className="text-xs font-mono font-bold uppercase tracking-widest">05 / Tech Stack Breakdown</h3>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr className="border-b border-slate-900/10 dark:border-white/10 font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      <th className="py-2.5 pr-4 font-bold whitespace-nowrap">Layer</th>
+                      <th className="py-2.5 font-bold">Technologies</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-900/[0.06] dark:divide-white/[0.06]">
+                    {project.techStack.map((row) => (
+                      <tr key={row.layer} className="align-top">
+                        <td className="py-3 pr-4 font-mono text-xs font-bold text-[#087F79] dark:text-[#55D6C8] whitespace-nowrap">
+                          {row.layer}
+                        </td>
+                        <td className="py-3 text-slate-600 dark:text-slate-300 font-sans leading-relaxed">
+                          {row.technologies}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Card>
+          )}
+
         </div>
 
         {/* Right Side: Interactive Mockup sandbox (Spans 5 Cols) */}
@@ -1049,18 +1086,33 @@ LIMIT 10;`);
 
             {/* Tech Specs */}
             <div className="space-y-4 pt-4 border-t border-slate-900/[0.08] dark:border-white/[0.08] font-mono text-xs">
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-2">
                 <span className="text-slate-500 dark:text-slate-400">CATEGORY:</span>
-                <span className="text-slate-800 dark:text-slate-200 font-bold">{project.category}</span>
+                <span className="text-slate-800 dark:text-slate-200 font-bold text-right">{project.category}</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-slate-500 dark:text-slate-400">RELIABILITY:</span>
-                <span className="text-emerald-600 dark:text-emerald-400 font-bold">100% SECURE</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-500 dark:text-slate-400">INFRA:</span>
-                <span className="text-slate-800 dark:text-slate-200 font-bold">DECOUPLED DAEMONS</span>
-              </div>
+              {resolvedId === 'workout-planning-app' ? (
+                <>
+                  <div className="flex justify-between gap-2">
+                    <span className="text-slate-500 dark:text-slate-400">DATABASE:</span>
+                    <span className="text-slate-800 dark:text-slate-200 font-bold text-right">NEON POSTGRESQL</span>
+                  </div>
+                  <div className="flex justify-between gap-2">
+                    <span className="text-slate-500 dark:text-slate-400">HOSTING:</span>
+                    <span className="text-slate-800 dark:text-slate-200 font-bold text-right">VERCEL (SERVERLESS /API)</span>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="flex justify-between">
+                    <span className="text-slate-500 dark:text-slate-400">RELIABILITY:</span>
+                    <span className="text-emerald-600 dark:text-emerald-400 font-bold">100% SECURE</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-slate-500 dark:text-slate-400">INFRA:</span>
+                    <span className="text-slate-800 dark:text-slate-200 font-bold">DECOUPLED DAEMONS</span>
+                  </div>
+                </>
+              )}
             </div>
 
             {/* Tags list */}
@@ -1084,7 +1136,11 @@ LIMIT 10;`);
               {resolvedId !== 'file-encryption-tool' && project.demoLink && project.demoLink !== '#' && (
                 <Button variant="secondary" href={project.demoLink} className="w-full flex justify-center items-center font-bold font-mono tracking-wider text-[10px] py-3.5">
                   <Play className="w-4 h-4 mr-2 text-slate-600 dark:text-slate-300" />
-                  {resolvedId === 'honeypot-system' ? 'LAUNCH SOC RADAR DASHBOARD' : 'LAUNCH SIMULATION'}
+                  {resolvedId === 'honeypot-system'
+                    ? 'LAUNCH SOC RADAR DASHBOARD'
+                    : resolvedId === 'workout-planning-app'
+                      ? 'OPEN LIVE APP'
+                      : 'LAUNCH SIMULATION'}
                 </Button>
               )}
 

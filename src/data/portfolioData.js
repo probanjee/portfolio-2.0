@@ -185,17 +185,29 @@ export const portfolioData = {
       id: "workout-planning-app",
       title: "KINETIQ - Adaptive fitness Application",
       slogan: "veni, vidi, vici",
-      category: "Intelligent Automation",
+      category: "Full-Stack Fitness & AI PWA",
       previewImage: "/assets/projects/kinetiq-preview.jpg",
-      shortDescription: "A customized fitness routine generator featuring system notifications and schedule adaptions.",
-      longDescription: "Designed an intelligent, lightweight scheduler utilizing a rule-based algorithm that determines physical workload targets. Delivers automatic background OS desktop notifications and dynamic routine rescheduling options to optimize fitness adherence.",
+      shortDescription: "An adaptive full-stack fitness PWA for structured strength and core workouts calibrated to sleep, recovery, and available gear—with offline sync and AI coaching.",
+      longDescription: "Full-stack adaptive fitness PWA built with React 19, TypeScript 5.9, Vite 7, Tailwind CSS v4, tRPC 11, Express 4, Neon Serverless PostgreSQL, and Drizzle ORM. Supports JWT cookie sessions with sessionVersion revocation, OWASP scrypt hashing, HMAC-SHA256 email OTP via Nodemailer 11, Google OAuth, Cloudflare Turnstile, Gemini / AI Gateway coaching, Web Speech voice coaching, local exercise GIFs, and a Service Worker offline workout set queue with automatic reconnect sync.",
       icon: "Activity",
-      tags: ["Python", "Automation", "Heuristics", "OS Notifications", "JSON DB"],
+      tags: ["React 19", "TypeScript 5.9", "Vite 7", "Tailwind CSS v4", "tRPC 11", "Express 4", "Neon PostgreSQL", "Drizzle ORM", "TanStack Query 5", "Zod 4", "Gemini AI", "PWA / Offline"],
       metrics: {
-        retentionRate: "+45% user routine compliance",
-        processingTime: "<10ms plan generation",
-        notificationModel: "Win10toast Background Engine"
+        stack: "React 19 · tRPC 11 · Express",
+        database: "Neon PostgreSQL + Drizzle",
+        offlineSync: "Service Worker + Set Queue"
       },
+      techStack: [
+        { layer: "Frontend", technologies: "React 19 (react 19.2.1), TypeScript 5.9, Vite 7, Wouter 3 (routing)" },
+        { layer: "Styling & UI", technologies: "Tailwind CSS v4, Radix UI primitives, Lucide icons, Framer Motion 12, Recharts 2, Sonner (toasts), input-otp, Streamdown (AI markdown rendering)" },
+        { layer: "Forms & Data Fetching", technologies: "TanStack Query 5, tRPC 11 (@trpc/client, @trpc/react-query, @trpc/server), React Hook Form 7, Zod 4, SuperJSON" },
+        { layer: "Backend / API", technologies: "Node.js (ESM), Express 4, tRPC 11 bundled with esbuild (dist/server.js for standalone, build/vercel-api.js via api/index.js for Vercel serverless)" },
+        { layer: "Database & ORM", technologies: "Neon Serverless PostgreSQL (@neondatabase/serverless, postgres), Drizzle ORM 0.44 & drizzle-kit 0.31" },
+        { layer: "Auth & Security", technologies: "Custom JWT sessions (jose 6, 7-day HTTP-only cookies + sessionVersion revocation), OWASP scrypt password hashing, HMAC-SHA256 OTP codes, Google OAuth, Nodemailer 11 (SMTP email OTP & welcome mails), Cloudflare Turnstile bot verification, custom rate limiter & CSP/security headers" },
+        { layer: "Storage, AI & Media", technologies: "Vercel Blob 3 (object storage), Gemini / AI Gateway LLM coaching backend, Web Speech API (built-in browser Female/Male voice coach), local Public Domain exercise GIFs (yuhonas/free-exercise-db), local muted showcase MP4" },
+        { layer: "PWA & Offline", technologies: "Web App Manifest, custom Service Worker (sw.js), localStorage offline workout set queue with automatic reconnect sync" },
+        { layer: "Testing & Tooling", technologies: "Vitest 2, jsdom 30, Testing Library, TypeScript (tsc --noEmit), Prettier 3, tsx, pnpm 10" },
+        { layer: "Hosting & CI", technologies: "Vercel (frontend + serverless /api), GitHub / GitHub Actions CI" }
+      ],
       codeLink: "https://github.com/probanjee/Heuristic-Workout-App",
       demoLink: "https://heuristic-workout-app-seven.vercel.app/"
     }

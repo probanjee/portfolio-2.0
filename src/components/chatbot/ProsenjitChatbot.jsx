@@ -662,10 +662,10 @@ const generatePAIResponse = (query, unansweredCount, userName = '') => {
   if (q.includes('kinetiq') || q.includes('workout') || q.includes('heuristic') || q.includes('fitness') || q.includes('routine')) {
     const workoutP = portfolioData.projects.find(p => p.id === 'workout-planning-app');
     return {
-      text: `**KINETIQ - Adaptive fitness Application**\n*${workoutP?.slogan}*\n\n${workoutP?.longDescription}\n\n**Key Features & Metrics:**\n- **Routine Adherence:** ${workoutP?.metrics.retentionRate}\n- **Plan Generation Speed:** ${workoutP?.metrics.processingTime}\n- **Notification Model:** ${workoutP?.metrics.notificationModel}\n- **Tech Stack:** Python, Automation, Heuristics, OS Notifications, JSON DB`,
+      text: `**KINETIQ - Adaptive fitness Application**\n*${workoutP?.slogan}*\n\n${workoutP?.longDescription}\n\n**Stack Highlights:**\n- **Frontend:** React 19, TypeScript 5.9, Vite 7, Wouter 3, Tailwind CSS v4, Radix UI, Framer Motion 12, Recharts 2\n- **API & Data:** TanStack Query 5, tRPC 11, Zod 4, SuperJSON, Node.js (ESM), Express 4, Neon Serverless PostgreSQL, Drizzle ORM 0.44\n- **Auth & Security:** jose 6 JWT cookies (sessionVersion revocation), OWASP scrypt, HMAC-SHA256 OTP (Nodemailer 11), Google OAuth, Cloudflare Turnstile\n- **AI & Offline:** Gemini / AI Gateway coaching, Web Speech voice coach, Service Worker (sw.js) offline set queue, Vercel Blob 3\n- **Testing & Hosting:** Vitest 2, jsdom 30, Testing Library, pnpm 10, GitHub Actions CI, Vercel`,
       type: 'project',
       actions: [
-        { label: 'Launch Simulation', link: workoutP?.demoLink, external: true, icon: 'external' },
+        { label: 'Open Live App', link: workoutP?.demoLink, external: true, icon: 'external' },
         { label: 'View Case Study', link: '/projects/heuristic-workout-app', icon: 'shield' },
         { label: 'GitHub Repository', link: workoutP?.codeLink, external: true, icon: 'github' }
       ]
