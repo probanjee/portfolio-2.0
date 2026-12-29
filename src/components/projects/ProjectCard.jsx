@@ -98,6 +98,11 @@ export const ProjectCard = ({ project, isFeatured }) => {
             <h4 className="text-lg sm:text-xl font-bold text-[#17202B] dark:text-[#F4F6F8] group-hover:text-[#087F79] dark:group-hover:text-[#55D6C8] transition-colors">
               {project.title}
             </h4>
+            {project.slogan && (
+              <p className="text-xs font-mono italic font-medium text-[#087F79] dark:text-[#55D6C8]">
+                &ldquo;{project.slogan}&rdquo;
+              </p>
+            )}
             <p className="text-sm text-[#5B6573] dark:text-[#A7B0BC] leading-relaxed font-sans">
               {project.shortDescription}
             </p>

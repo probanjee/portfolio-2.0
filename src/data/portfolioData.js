@@ -98,7 +98,8 @@ export const portfolioData = {
     },
     {
       id: "api-automation-generator",
-      title: "Dynamic API Middleware Generator",
+      title: "APIFORGE",
+      slogan: "Design API specs and generate verified backends",
       category: "Full-Stack Automation",
       previewImage: "/assets/projects/apiforge-preview.jpg",
       shortDescription: "An automated full-stack tooling application that dynamically generates API endpoints from schemas.",
@@ -181,8 +182,10 @@ export const portfolioData = {
     },
     {
       id: "workout-planning-app",
-      title: "Heuristic Adaptive Workout App",
+      title: "KINETIQ - Adaptive fitness Application",
+      slogan: "veni, vidi, vici",
       category: "Intelligent Automation",
+      previewImage: "/assets/projects/kinetiq-preview.jpg",
       shortDescription: "A customized fitness routine generator featuring system notifications and schedule adaptions.",
       longDescription: "Designed an intelligent, lightweight scheduler utilizing a rule-based algorithm that determines physical workload targets. Delivers automatic background OS desktop notifications and dynamic routine rescheduling options to optimize fitness adherence.",
       icon: "Activity",

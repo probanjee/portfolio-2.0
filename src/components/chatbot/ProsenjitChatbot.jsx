@@ -645,11 +645,11 @@ const generatePAIResponse = (query, unansweredCount, userName = '') => {
     };
   }
 
-  // 9. Dynamic API Middleware Generator / APIForge Project
+  // 9. APIFORGE Project
   if (q.includes('api generator') || q.includes('middleware') || q.includes('apiforge') || q.includes('api forge') || q.includes('api-automation') || q.includes('express api')) {
     const apiP = portfolioData.projects.find(p => p.id === 'api-automation-generator');
     return {
-      text: `**Dynamic API Middleware Generator**\n\n${apiP?.longDescription}\n\n**Key Features & Benchmarks:**\n- **Dev Speedup:** ${apiP?.metrics.devSpeedup}\n- **Output Format:** ${apiP?.metrics.outputType}\n- **Features:** ${apiP?.metrics.features}\n- **Tech Stack:** Node.js, Express, React, TailwindCSS`,
+      text: `**APIFORGE**\n*${apiP?.slogan}*\n\n${apiP?.longDescription}\n\n**Key Features & Benchmarks:**\n- **Dev Speedup:** ${apiP?.metrics.devSpeedup}\n- **Output Format:** ${apiP?.metrics.outputType}\n- **Features:** ${apiP?.metrics.features}\n- **Tech Stack:** Node.js, Express, React, TailwindCSS`,
       type: 'project',
       actions: [
         { label: 'Try Live APIForge', link: apiP?.demoLink, external: true, icon: 'external' },
@@ -658,11 +658,11 @@ const generatePAIResponse = (query, unansweredCount, userName = '') => {
     };
   }
 
-  // 10. Heuristic Adaptive Workout App
-  if (q.includes('workout') || q.includes('heuristic') || q.includes('fitness') || q.includes('routine')) {
+  // 10. KINETIQ - Adaptive fitness Application
+  if (q.includes('kinetiq') || q.includes('workout') || q.includes('heuristic') || q.includes('fitness') || q.includes('routine')) {
     const workoutP = portfolioData.projects.find(p => p.id === 'workout-planning-app');
     return {
-      text: `**Heuristic Adaptive Workout App**\n\n${workoutP?.longDescription}\n\n**Key Features & Metrics:**\n- **Routine Adherence:** ${workoutP?.metrics.retentionRate}\n- **Plan Generation Speed:** ${workoutP?.metrics.processingTime}\n- **Notification Model:** ${workoutP?.metrics.notificationModel}\n- **Tech Stack:** Python, Automation, Heuristics, OS Notifications, JSON DB`,
+      text: `**KINETIQ - Adaptive fitness Application**\n*${workoutP?.slogan}*\n\n${workoutP?.longDescription}\n\n**Key Features & Metrics:**\n- **Routine Adherence:** ${workoutP?.metrics.retentionRate}\n- **Plan Generation Speed:** ${workoutP?.metrics.processingTime}\n- **Notification Model:** ${workoutP?.metrics.notificationModel}\n- **Tech Stack:** Python, Automation, Heuristics, OS Notifications, JSON DB`,
       type: 'project',
       actions: [
         { label: 'Launch Simulation', link: workoutP?.demoLink, external: true, icon: 'external' },
