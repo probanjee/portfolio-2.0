@@ -623,7 +623,7 @@ const generatePAIResponse = (query, unansweredCount, userName = '') => {
   if (q.includes('sql') || q.includes('sqlsense') || q.includes('query') || q.includes('ast')) {
     const sql = portfolioData.projects.find(p => p.id === 'sqlsense');
     return {
-      text: `**SQLSense — Instant SQL Query Explainer**\n\n${sql?.longDescription}\n\n**Engine Performance:**\n- **Parsing Speed:** ${sql?.metrics.parsingSpeed}\n- **AST Explainer:** ${sql?.metrics.explainerEngine}\n- **Security:** ${sql?.metrics.dbSecurity}\n- **Tech Stack:** Next.js, React, TypeScript, Supabase, PostgreSQL, Zod, Vitest`,
+      text: `**SQLSense — Instant SQL Query Explainer**\n*${sql?.slogan}*\n\n${sql?.longDescription}\n\n**Engine Performance:**\n- **Parsing Speed:** ${sql?.metrics.parsingSpeed}\n- **AST Explainer:** ${sql?.metrics.explainerEngine}\n- **Security:** ${sql?.metrics.dbSecurity}\n- **Tech Stack:** Next.js, React, TypeScript, Supabase, PostgreSQL, Zod, Vitest`,
       type: 'project',
       actions: [
         { label: 'Try Live SQLSense', link: sql?.demoLink, external: true, icon: 'external' },

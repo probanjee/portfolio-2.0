@@ -81,6 +81,7 @@ export const portfolioData = {
     {
       id: "sqlsense",
       title: "SQLSense — Understand SQL Instantly",
+      slogan: "Read any SELECT query in plain English",
       category: "Developer Tool & Analytics",
       previewImage: "/assets/projects/sqlsense-preview.jpg",
       shortDescription: "A modern SQL query explanation platform that converts complex SQL statements into clear human-readable breakdowns.",
