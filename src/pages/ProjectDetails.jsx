@@ -12,6 +12,7 @@ import { portfolioData } from '../data/portfolioData';
 import { SIMULATION_DATA } from '../data/simulationEngine';
 import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
+import KinetiqArchitectureVideo from '../components/projects/KinetiqArchitectureVideo';
 
 export const ProjectDetails = () => {
   const { id } = useParams();
@@ -798,6 +799,9 @@ LIMIT 10;`);
         )}
         <p className="text-base sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed font-sans max-w-4xl font-medium">{project.shortDescription}</p>
       </div>
+
+      {/* 2.25 Simulated Architecture Walkthrough Video (KINETIQ) */}
+      {resolvedId === 'workout-planning-app' && <KinetiqArchitectureVideo />}
 
       {/* 2.5 Live Deployed Platforms / Nodes */}
       {project.liveDeployments && project.liveDeployments.length > 0 && (
