@@ -329,6 +329,17 @@ export const Achievements = () => {
       link: 'https://leetcode.com/u/Prosun01/',
       tag: 'Problem Solving',
       tagColor: 'text-[#17202B] dark:text-[#F4F6F8] liquid-glass-well'
+    },
+    {
+      id: 'leetcode-dcc-dec-2026',
+      title: 'DCC December 2026',
+      platform: 'LeetCode',
+      badgeUrl: '/assets/badges/leetcode-dcc-dec-2026.png',
+      fallbackBadgeUrl: '/assets/badges/leetcode-dcc-dec-2026.png',
+      description: 'Completed all 31 daily coding challenges in December 2026.',
+      link: 'https://leetcode.com/u/Prosun01/',
+      tag: 'Daily Challenge',
+      tagColor: 'text-[#17202B] dark:text-[#F4F6F8] liquid-glass-well'
     }
   ];
 
