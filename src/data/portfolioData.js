@@ -119,6 +119,7 @@ export const portfolioData = {
       id: "honeypot-system",
       title: "VIGILANCE Enterprise Honeypot Platform",
       category: "Cybersecurity & Data Pipelines",
+      previewImage: "/assets/projects/vigilance-preview.jpg",
       shortDescription: "Distributed enterprise threat monitoring platform that intercepts, records, and classifies threat actors in real time.",
       longDescription: "Architected a dual-honeypot deployment mimicking simulated vulnerable endpoints. Integrated custom real-time telemetry using Python (FastAPI/Pandas), Apache Kafka message queues, and a responsive React analytics dashboard to display security logs, detect patterns, and trigger dynamic discord/slack alerts for threat mitigation.",
       icon: "ShieldAlert",
